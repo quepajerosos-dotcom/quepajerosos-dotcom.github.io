@@ -5,3 +5,11 @@
   body.nav-open header nav{display:flex !important; flex-direction:column; width:100%; background:#fcfbf7; padding:8px 16px 16px;}
   body.nav-open header nav a{padding:10px 0;}
 }
+
+.ch-display span, .neon-title span {
+  color: #ff632b !important;
+  background: none !important;
+  background-image: none !important;
+  text-decoration: none !important;
+  text-shadow: 0 0 18px rgba(255, 99, 43, 0.55);
+}
