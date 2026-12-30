@@ -83,3 +83,9 @@
 .neon-page article:hover,.neon-card:hover{border-color:rgba(255,255,255,.95)!important;box-shadow:inset 0 1px 0 #fff,0 28px 60px rgba(38,7,0,.16),0 8px 22px rgba(255,99,43,.12)!important}
 .ls-bar button{padding:8px 16px;border:1px solid rgba(255,255,255,.75)!important;border-radius:999px!important;background:rgba(255,255,255,.42)!important;box-shadow:inset 0 1px 0 #fff,0 8px 18px rgba(38,7,0,.08);backdrop-filter:blur(14px) saturate(1.6)}
 .neon-page a.group,.neon-page .grid a.block{border:1px solid rgba(255,255,255,.65)!important;box-shadow:0 16px 36px rgba(38,7,0,.14),inset 0 1px 0 rgba(255,255,255,.4)}
+
+.neon-page article,.neon-card{background:linear-gradient(180deg,rgba(255,255,255,.58),rgba(255,255,255,.32))!important;border:1px solid rgba(255,255,255,.78)!important;box-shadow:inset 0 1px 0 #fff,0 18px 40px rgba(38,7,0,.12)!important;backdrop-filter:blur(22px) saturate(1.7)!important;-webkit-backdrop-filter:blur(22px) saturate(1.7)!important}
+.neon-page article :is(h1,h2,h3,p,li,span,strong,button,div){color:#1c1c1c!important}
+.neon-page article :is(.text-primary,[class*="text-primary"]){color:#ff632b!important}
+.neon-page article :is(.text-muted,[class*="text-muted"]){color:#736e66!important}
+.neon-page article:hover h3{color:#ff632b!important}
