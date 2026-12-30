@@ -149,3 +149,7 @@
 @media(prefers-reduced-motion:reduce){
   .lumera-word img{animation:none;filter:drop-shadow(0 0 12px #ff632b) drop-shadow(0 0 28px rgba(255,70,20,.7))}
 }
+
+.lumera-word{top:8vh!important;width:min(860px,76vw)!important}
+.lumera-left{top:auto!important;bottom:24%!important}
+.lumera-right{top:auto!important;bottom:30%!important}
