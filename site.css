@@ -133,3 +133,19 @@
 .lumera-word{font-size:0!important;line-height:0!important;color:transparent!important}
 .lumera-word img{display:block;width:min(920px,72vw);height:auto;margin:8px auto 0}
 @media(max-width:860px){.lumera-word img{width:92vw}}
+
+.lumera-word{position:absolute!important;z-index:1!important;top:16vh!important;left:50%!important;width:min(1180px,100vw)!important;margin:0!important;translate:-50% 0;pointer-events:none;font-size:0!important;line-height:0!important}
+.lumera-word img{display:block;width:100%!important;height:auto;margin:0!important;animation:logo-flicker 2.7s infinite}
+.lumera-photo{position:relative;z-index:2;width:min(500px,42vw)!important;margin:4vh auto 0!important}
+@keyframes logo-flicker{
+  0%,17%,22%,27%,54%,58%,100%{opacity:1;filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 10px #ff632b) drop-shadow(0 0 26px #ff4a12) drop-shadow(0 0 54px rgba(255,60,16,.9))}
+  18%,25%,56%{opacity:.35;filter:drop-shadow(0 0 2px #ff632b)}
+  19%{opacity:.08;filter:none}
+}
+@media(max-width:860px){
+  .lumera-word{top:18vh!important;width:108vw!important}
+  .lumera-photo{width:86%!important;margin:8vh auto 72px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .lumera-word img{animation:none;filter:drop-shadow(0 0 12px #ff632b) drop-shadow(0 0 28px rgba(255,70,20,.7))}
+}
