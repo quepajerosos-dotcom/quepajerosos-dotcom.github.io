@@ -477,3 +477,57 @@ main > section {
 }
 
 
+
+/* Readable pairs: light type on dark, dark type on the cream chips. */
+.neon-page,
+.neon-page h2,
+.neon-page h3,
+.neon-page p,
+.neon-page li {
+  color: #f7f1ea;
+}
+.neon-page [class*="fcfbf7"],
+.neon-page [class*="fcfbf7"] * {
+  background-color: #fcfbf7 !important;
+  color: #241208 !important;
+}
+.neon-page .bg-primary:is(div, section) {
+  background-color: #ff632b !important;
+  color: #1a0904 !important;
+}
+.neon-page .bg-primary:is(div, section) :is(h2, h3, p, span, li) {
+  color: #1a0904 !important;
+}
+
+/* Motion that finishes. Nothing stays blurred or stacked. */
+@keyframes settle {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
+}
+@keyframes ken {
+  from { scale: 1; }
+  to { scale: 1.05; }
+}
+.neon-page .grid > * {
+  animation: settle 0.7s cubic-bezier(0.16, 1, 0.3, 1) both !important;
+  filter: none !important;
+}
+main > section {
+  opacity: 1 !important;
+}
+.neon-page article:hover,
+.neon-card:hover {
+  translate: 0 -8px !important;
+}
+.neon-page a img {
+  animation: ken 9s ease-in-out infinite alternate !important;
+  transform: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+.lumera-word,
+.lumera-photo {
+  animation: none !important;
+}
+
+
