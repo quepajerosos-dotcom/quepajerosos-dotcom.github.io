@@ -531,3 +531,37 @@ main > section {
 }
 
 
+
+.lumera {
+  filter: blur(calc(var(--hero, 0) * 7px));
+}
+@keyframes focus-in {
+  from {
+    filter: blur(12px);
+    opacity: 0.35;
+  }
+  to {
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+@supports (animation-timeline: view()) {
+  .neon-page h2,
+  .neon-page .grid > *,
+  main > section:not(#inicio) {
+    animation: focus-in linear both !important;
+    animation-timeline: view() !important;
+    animation-range: entry 0% cover 24% !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lumera,
+  .neon-page h2,
+  .neon-page .grid > *,
+  main > section {
+    filter: none !important;
+    animation: none !important;
+  }
+}
+
+
