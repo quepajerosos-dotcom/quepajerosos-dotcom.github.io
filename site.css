@@ -423,3 +423,6 @@ body{background:#140804!important}
 }
 
 
+
+.lumera-photo img{position:relative;z-index:1;filter:contrast(1.08) saturate(1.2)!important;-webkit-mask-image:linear-gradient(#000 0%,#000 68%,transparent 100%);mask-image:linear-gradient(#000 0%,#000 68%,transparent 100%)}
+.lumera-photo::before{content:"";position:absolute;z-index:0;left:8%;right:8%;bottom:2%;height:42%;background:radial-gradient(ellipse at center,rgba(255,72,16,.62),transparent 72%);filter:blur(18px);pointer-events:none}
