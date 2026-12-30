@@ -336,3 +336,90 @@ body{background:#140804!important}
 @media (prefers-reduced-motion: reduce) {
   .mg-grain, .neon-page .grid > * { animation: none !important; }
 }
+
+.lumera-word {
+  transform:
+    translate3d(calc(var(--mx, 0) * -52px), calc(var(--hero, 0) * -150px + var(--my, 0) * -24px), 0)
+    scale(calc(1.08 - var(--hero, 0) * 0.34)) !important;
+  will-change: transform;
+}
+.lumera-photo {
+  transform: translate3d(calc(var(--mx, 0) * 26px), calc(var(--hero, 0) * -42px + var(--my, 0) * 16px), 0) !important;
+  will-change: transform;
+}
+.lumera-left { transform: translate3d(calc(var(--mx, 0) * -16px), calc(var(--hero, 0) * 34px), 0); }
+.lumera-right { transform: translate3d(calc(var(--mx, 0) * 18px), calc(var(--hero, 0) * 18px), 0); }
+.lumera-bottom { transform: translate3d(calc(var(--mx, 0) * -8px), calc(var(--hero, 0) * 48px), 0); }
+.mg-orb.a {
+  translate:
+    calc(var(--mx, 0) * -110px + var(--p, 0) * -280px)
+    calc(var(--my, 0) * -36px + var(--p, 0) * 90px) !important;
+}
+.mg-orb.b {
+  translate:
+    calc(var(--mx, 0) * 80px + var(--p, 0) * 160px)
+    calc(var(--my, 0) * 50px + var(--hero, 0) * -220px) !important;
+}
+.mg-orb.c {
+  translate:
+    calc(var(--mx, 0) * 36px + var(--p, 0) * 40px)
+    calc(var(--my, 0) * 80px + var(--p, 0) * -300px) !important;
+}
+.mg-streak {
+  translate: calc(var(--mx, 0) * 60px) calc(var(--hero, 0) * 120px) !important;
+}
+@supports (animation-timeline: view()) {
+  .neon-page a img,
+  .neon-page article img {
+    animation: depth-y linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+    will-change: transform;
+  }
+  .neon-page .grid > *:nth-child(odd) {
+    animation: mg-poster linear both, drift-a linear both !important;
+    animation-timeline: view(), view() !important;
+    animation-range: entry 0% cover 34%, cover 0% cover 100% !important;
+  }
+  .neon-page .grid > *:nth-child(even) {
+    animation: mg-poster linear both, drift-b linear both !important;
+    animation-timeline: view(), view() !important;
+    animation-range: entry 0% cover 34%, cover 0% cover 100% !important;
+  }
+  .neon-page h2 {
+    animation: drift-title linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+  }
+}
+@keyframes depth-y {
+  from { transform: translate3d(0, 10%, 0) scale(1.16); }
+  to { transform: translate3d(0, -10%, 0) scale(1.16); }
+}
+@keyframes drift-a {
+  from { transform: translate3d(0, 42px, 0); }
+  to { transform: translate3d(0, -56px, 0); }
+}
+@keyframes drift-b {
+  from { transform: translate3d(0, -28px, 0); }
+  to { transform: translate3d(0, 48px, 0); }
+}
+@keyframes drift-title {
+  from { transform: translate3d(0, 22px, 0); }
+  to { transform: translate3d(0, -18px, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lumera-word,
+  .lumera-photo,
+  .lumera-left,
+  .lumera-right,
+  .lumera-bottom,
+  .neon-page a img,
+  .neon-page article img,
+  .neon-page h2 {
+    transform: none !important;
+    animation: none !important;
+  }
+}
+
+
