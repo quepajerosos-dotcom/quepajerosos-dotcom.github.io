@@ -426,3 +426,54 @@ body{background:#140804!important}
 
 .lumera-photo img{position:relative;z-index:1;filter:contrast(1.08) saturate(1.2)!important;-webkit-mask-image:linear-gradient(#000 0%,#000 68%,transparent 100%);mask-image:linear-gradient(#000 0%,#000 68%,transparent 100%)}
 .lumera-photo::before{content:"";position:absolute;z-index:0;left:8%;right:8%;bottom:2%;height:42%;background:radial-gradient(ellipse at center,rgba(255,72,16,.62),transparent 72%);filter:blur(18px);pointer-events:none}
+
+/* Overlapping parallax and stuck blur were hiding text. */
+.neon-page .grid > *,
+.neon-page a img,
+.neon-page article img,
+.neon-page h2,
+main > section {
+  animation: none !important;
+}
+.neon-page .grid > *,
+.neon-page a img,
+.neon-page article img,
+.neon-page h2 {
+  transform: none !important;
+  translate: none !important;
+  scale: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+.neon-page section.bg-surface,
+.neon-page [class*="fdfcf9"],
+.neon-page [class*="f6f2e8"] {
+  background: rgba(16, 8, 5, 0.82) !important;
+  color: #f6efe8 !important;
+  border-color: rgba(255, 130, 70, 0.3) !important;
+}
+.neon-page article .bg-bg,
+.neon-page .bg-surface,
+.neon-page .bg-raised {
+  background-color: rgba(16, 8, 5, 0.72) !important;
+  color: #f6efe8 !important;
+}
+.neon-page [class*="fdfcf9"] :is(h2, h3, p, span, b, li),
+.neon-page [class*="f6f2e8"] :is(h2, h3, p, span, b, li),
+.neon-page section.bg-surface :is(h2, h3, p, li, span) {
+  color: #f6efe8 !important;
+}
+.neon-page .text-primary,
+.neon-page [class*="text-primary"] {
+  color: #ff6430 !important;
+}
+.neon-page .text-muted,
+.neon-page [class*="text-muted"],
+.neon-page .text-fg\/80,
+.neon-page .text-fg\/85,
+.neon-page .text-fg\/90 {
+  color: #eadccf !important;
+}
+
+
