@@ -1,8 +1,10 @@
-const VIDEO_ID = "MfWggaf6D60";
+const VIDEO_ID = "J-ndAZBcJBk";
+const START_AT = 831;
 const playBtn = document.getElementById("play");
 let player = null;
 let playing = false;
 let pending = false;
+let cued = false;
 
 function setUi(on) {
   playing = on;
@@ -28,9 +30,12 @@ window.onYouTubeIframeAPIReady = function () {
       rel: 0,
       loop: 1,
       playlist: VIDEO_ID,
+      start: START_AT,
     },
     events: {
       onReady: () => {
+        player.seekTo(START_AT, true);
+        cued = true;
         if (pending) player.playVideo();
       },
       onStateChange: (e) => setUi(e.data === 1),
@@ -52,7 +57,13 @@ if (playBtn) {
       return;
     }
     if (playing) player.pauseVideo();
-    else player.playVideo();
+    else {
+      if (!cued) {
+        player.seekTo(START_AT, true);
+        cued = true;
+      }
+      player.playVideo();
+    }
   });
 }
 
