@@ -1,5 +1,5 @@
-const VIDEO_ID = "J-ndAZBcJBk";
-const START_AT = 831;
+const VIDEO_ID = "oMJcX6gt_YY";
+const START_AT = 0;
 const playBtn = document.getElementById("play");
 let player = null;
 let playing = false;
