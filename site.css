@@ -72,3 +72,14 @@
 @media (prefers-reduced-motion: reduce) {
   .neon-page article,.neon-page h2,.ch-btn::after,.ch-btn-orange::after,.neon-btn::after { animation: none !important; }
 }
+
+.neon-page{background:radial-gradient(42% 32% at 0% 12%,rgba(255,150,90,.38),transparent 62%),radial-gradient(34% 28% at 100% 0%,rgba(255,214,180,.7),transparent 60%),radial-gradient(38% 32% at 88% 78%,rgba(255,99,43,.16),transparent 64%),#f4efe8!important}
+.neon-page::before,.neon-page::after{display:block!important;content:""!important;position:fixed;z-index:0;pointer-events:none;border-radius:999px;filter:blur(30px)}
+.neon-page::before{top:12vh;left:-14vw;width:46vw;height:46vw;background:rgba(255,132,74,.42)}
+.neon-page::after{top:-8vh;right:-10vw;width:36vw;height:36vw;background:rgba(255,226,204,.85)}
+.neon-page>*{position:relative;z-index:1}
+.ls-bar,.neon-page>header{background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.34))!important;border-bottom:1px solid rgba(255,255,255,.7)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 12px 30px rgba(38,7,0,.06);backdrop-filter:blur(26px) saturate(1.8);-webkit-backdrop-filter:blur(26px) saturate(1.8)}
+.neon-page article,.neon-card{background:linear-gradient(180deg,rgba(255,255,255,.66),rgba(255,255,255,.4))!important;border:1px solid rgba(255,255,255,.74)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -12px 24px rgba(255,255,255,.18),0 16px 40px rgba(38,7,0,.1),0 2px 8px rgba(38,7,0,.05)!important;backdrop-filter:blur(22px) saturate(1.65);-webkit-backdrop-filter:blur(22px) saturate(1.65)}
+.neon-page article:hover,.neon-card:hover{border-color:rgba(255,255,255,.95)!important;box-shadow:inset 0 1px 0 #fff,0 28px 60px rgba(38,7,0,.16),0 8px 22px rgba(255,99,43,.12)!important}
+.ls-bar button{padding:8px 16px;border:1px solid rgba(255,255,255,.75)!important;border-radius:999px!important;background:rgba(255,255,255,.42)!important;box-shadow:inset 0 1px 0 #fff,0 8px 18px rgba(38,7,0,.08);backdrop-filter:blur(14px) saturate(1.6)}
+.neon-page a.group,.neon-page .grid a.block{border:1px solid rgba(255,255,255,.65)!important;box-shadow:0 16px 36px rgba(38,7,0,.14),inset 0 1px 0 rgba(255,255,255,.4)}
