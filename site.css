@@ -130,3 +130,6 @@
   .lumera-bottom{margin-top:22px;font-size:36px}
   .lumera-btn{align-self:flex-start;margin-top:16px}
 }
+.lumera-word{font-size:0!important;line-height:0!important;color:transparent!important}
+.lumera-word img{display:block;width:min(920px,72vw);height:auto;margin:8px auto 0}
+@media(max-width:860px){.lumera-word img{width:92vw}}
