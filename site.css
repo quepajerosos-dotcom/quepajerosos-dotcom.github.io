@@ -89,3 +89,20 @@
 .neon-page article :is(.text-primary,[class*="text-primary"]){color:#ff632b!important}
 .neon-page article :is(.text-muted,[class*="text-muted"]){color:#736e66!important}
 .neon-page article:hover h3{color:#ff632b!important}
+
+.neon-page .grid{counter-reset:mg}
+.neon-page article{counter-increment:mg;background-image:linear-gradient(#ff632b,#ff632b),linear-gradient(#ff632b,#ff632b),linear-gradient(180deg,rgba(255,255,255,.66),rgba(255,255,255,.32))!important;background-repeat:no-repeat!important;background-position:18px 18px,18px 18px,0 0!important;background-size:22px 2px,2px 22px,auto!important}
+.neon-page article::after{content:counter(mg,decimal-leading-zero);position:absolute;top:16px;right:18px;z-index:2;color:#ff632b;font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.16em;pointer-events:none}
+@keyframes mg-in{0%{opacity:0;filter:blur(10px);translate:0 36px;scale:.94}70%{filter:blur(0);scale:1.015}100%{opacity:1;filter:none;translate:0 0;scale:1}}
+@supports (animation-timeline: view()){
+  .neon-page .grid>*{animation:mg-in cubic-bezier(.16,1,.3,1) both;animation-timeline:view();animation-range:entry 0% cover 28%}
+  .neon-page .grid>*:nth-child(2){animation-range:entry 4% cover 34%}
+  .neon-page .grid>*:nth-child(3){animation-range:entry 8% cover 38%}
+  .neon-page .grid>*:nth-child(4){animation-range:entry 12% cover 42%}
+  .neon-page .grid>*:nth-child(n+5){animation-range:entry 14% cover 44%}
+  .neon-page h2{animation:line-draw cubic-bezier(.16,1,.3,1) both;animation-timeline:view();animation-range:entry 6% cover 30%}
+  .ch-eyebrow{animation:mg-in cubic-bezier(.16,1,.3,1) both;animation-timeline:view();animation-range:entry 0% cover 22%}
+}
+@media (prefers-reduced-motion:reduce){
+  .neon-page .grid>*,.neon-page h2,.ch-eyebrow,.neon-page article{animation:none!important}
+}
