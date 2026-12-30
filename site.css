@@ -55,3 +55,20 @@
   transform: translateY(-3px);
   box-shadow: 0 12px 26px rgba(255,99,43,.28) !important;
 }
+
+@supports (animation-timeline: view()) {
+  .neon-page article { animation: card-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 26%; }
+  .neon-page h2 { background-image: linear-gradient(#ff632b,#ff632b); background-repeat: no-repeat; background-position: left bottom; background-size: 0 2px; animation: line-draw linear both; animation-timeline: view(); animation-range: entry 8% cover 36%; }
+}
+@keyframes card-rise { from { opacity: 0; translate: 0 42px; } to { opacity: 1; translate: 0 0; } }
+@keyframes line-draw { to { background-size: 2.4ch 2px; } }
+.ch-btn,.ch-btn-orange,.neon-btn { position: relative; overflow: hidden; }
+.ch-btn::after,.ch-btn-orange::after,.neon-btn::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.38) 50%, transparent 70%);
+  translate: -130% 0; animation: btn-sweep 4.2s ease-in-out infinite;
+}
+@keyframes btn-sweep { 0%,58% { translate: -130% 0; } 100% { translate: 130% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .neon-page article,.neon-page h2,.ch-btn::after,.ch-btn-orange::after,.neon-btn::after { animation: none !important; }
+}
