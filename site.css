@@ -588,3 +588,8 @@ main > section {
 }
 
 
+
+.lumera-photo::after { animation: none; opacity: 0.55; }
+}
+
+
