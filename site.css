@@ -1027,3 +1027,51 @@ main > section {
 }
 
 
+
+@property --edge {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes edge-spin {
+  to { --edge: 360deg; }
+}
+@keyframes slogan-glow {
+  50% { text-shadow: 0 0 22px rgba(255, 140, 70, 0.85); }
+}
+.neon-page::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at calc(50% + var(--mx, 0) * 100%) calc(50% + var(--my, 0) * 100%),
+    rgba(255, 150, 70, 0.2),
+    transparent 64%
+  );
+  mix-blend-mode: screen;
+}
+.neon-page article,
+.neon-card {
+  border: 1px solid transparent !important;
+  background-image:
+    linear-gradient(180deg, rgba(255, 110, 40, 0.16), rgba(14, 6, 3, 0.88)),
+    conic-gradient(from var(--edge), transparent 0%, #ffd0b0 10%, #ff632b 16%, transparent 28%) !important;
+  background-origin: border-box !important;
+  background-clip: padding-box, border-box !important;
+  animation: edge-spin 8s linear infinite;
+}
+.lumera-bottom {
+  animation: slogan-glow 3.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .neon-page article,
+  .neon-card,
+  .lumera-bottom,
+  .neon-page::after {
+    animation: none !important;
+  }
+}
+
+
