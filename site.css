@@ -724,3 +724,27 @@ main > section {
 }
 
 
+
+/* Title card: the logo sits on the jacket, one frame. */
+.lumera {
+  align-content: center !important;
+  padding-top: 4vh !important;
+  padding-bottom: 18px !important;
+  background: radial-gradient(ellipse at 50% 38%, transparent 18%, rgba(6, 2, 1, 0.62) 74%) !important;
+}
+.lumera-photo {
+  z-index: 1 !important;
+  width: min(640px, 50vw) !important;
+  margin: 0 auto -300px !important;
+}
+.lumera-word {
+  z-index: 4 !important;
+  width: min(980px, 86vw) !important;
+  margin: 0 auto 4px !important;
+}
+@media (max-width: 860px) {
+  .lumera-photo { width: min(340px, 86vw) !important; margin: 0 auto -150px !important; }
+  .lumera-word { width: 100vw !important; }
+}
+
+
