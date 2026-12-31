@@ -1366,3 +1366,119 @@ header .logo-knock {
 }
 
 
+
+@media (max-width: 1023px) {
+  html,
+  body,
+  .neon-page {
+    overflow-x: hidden;
+  }
+  header.sticky > div {
+    position: relative;
+  }
+  header.sticky nav {
+    display: none !important;
+  }
+  body.nav-open header.sticky nav {
+    display: flex !important;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 12px;
+    left: 12px;
+    z-index: 80;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 14px;
+    background: #140804;
+    border: 1px solid rgba(255, 120, 60, 0.45);
+    border-radius: 16px;
+  }
+  body.nav-open header.sticky nav a {
+    color: #f6efe8 !important;
+    min-height: 36px;
+  }
+  .ls-bar {
+    position: sticky;
+    top: 62px;
+    z-index: 45;
+    justify-content: flex-end;
+    padding: 8px 16px !important;
+    background: #120704 !important;
+    border: 0 !important;
+  }
+  .ls-brand,
+  .ls-bar nav a {
+    display: none !important;
+  }
+  .ls-bar nav {
+    display: flex !important;
+    position: static !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+  }
+  .ls-bar button {
+    display: inline-flex !important;
+    padding: 8px 16px;
+    color: #ff632b !important;
+    border: 1px solid rgba(255, 99, 43, 0.7) !important;
+    border-radius: 999px;
+  }
+  .lumera {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    min-height: auto !important;
+    padding: 8px 18px 32px !important;
+    gap: 12px !important;
+    overflow: hidden !important;
+  }
+  .lumera-photo,
+  .lumera-word,
+  .lumera-left,
+  .lumera-right,
+  .lumera-bottom,
+  .lumera-btn {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    transform: none !important;
+    translate: none !important;
+    text-align: center !important;
+  }
+  .lumera-photo {
+    width: min(250px, 68vw) !important;
+    margin: 0 auto -24px !important;
+  }
+  .lumera-word {
+    width: 90% !important;
+  }
+  .lumera-word img {
+    width: 100% !important;
+    height: auto !important;
+  }
+  .lumera-btn {
+    width: max-content !important;
+    margin: 6px auto 0 !important;
+  }
+  .neon-page .grid {
+    grid-template-columns: 1fr !important;
+  }
+  .neon-page .grid > article,
+  .neon-page article,
+  .neon-card {
+    transform: none !important;
+  }
+  main > section:not(#inicio) {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}
+
+
