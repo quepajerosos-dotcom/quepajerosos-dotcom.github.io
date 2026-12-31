@@ -795,3 +795,40 @@ main > section {
 }
 
 
+
+.lumera-btn,
+.neon-btn,
+.ch-btn,
+.ch-btn-orange,
+.neon-page a.bg-primary,
+.neon-page button.bg-primary {
+  transition: translate 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, filter 0.28s ease, background-color 0.28s ease !important;
+}
+.lumera-btn:hover,
+.neon-btn:hover,
+.ch-btn-orange:hover,
+.neon-page a.bg-primary:hover,
+.neon-page button.bg-primary:hover {
+  translate: 0 -5px !important;
+  filter: brightness(1.1);
+  background-color: #ff7a3c !important;
+  box-shadow:
+    0 0 0 1px rgba(255, 210, 170, 0.45),
+    0 14px 28px rgba(255, 70, 16, 0.4),
+    0 0 26px rgba(255, 99, 43, 0.7) !important;
+}
+.ch-btn:not(.ch-btn-orange):hover {
+  translate: 0 -5px !important;
+  border-color: #ff632b !important;
+  color: #260700 !important;
+  box-shadow: 0 12px 26px rgba(255, 99, 43, 0.28) !important;
+}
+.lumera-btn:active,
+.neon-btn:active,
+.ch-btn:active,
+.ch-btn-orange:active {
+  translate: 0 -1px !important;
+  filter: brightness(0.96);
+}
+
+
