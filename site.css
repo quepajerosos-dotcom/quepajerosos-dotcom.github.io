@@ -702,3 +702,25 @@ main > section {
 }
 
 
+
+/* Only the torso tucks behind the logo. The head stays clear above it. */
+.lumera-photo {
+  z-index: 1 !important;
+  width: min(500px, 42vw) !important;
+  margin: 2vh auto -150px !important;
+}
+.lumera-word {
+  z-index: 4 !important;
+  width: min(1080px, 94vw) !important;
+  margin: 0 auto 10px !important;
+  opacity: 1 !important;
+}
+.lumera-word img {
+  animation: logo-flicker 2.7s infinite !important;
+}
+@media (max-width: 860px) {
+  .lumera-photo { width: min(300px, 74vw) !important; margin: 0 auto -86px !important; }
+  .lumera-word { width: 96vw !important; }
+}
+
+
