@@ -598,3 +598,42 @@ main > section {
 }
 
 
+
+.lumera-photo::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 2%;
+  left: 18%;
+  width: 64%;
+  height: 32%;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, rgba(255, 236, 210, 0.95), rgba(255, 120, 40, 0.55) 38%, transparent 72%);
+  mix-blend-mode: screen;
+  animation: face-light 2.7s infinite;
+}
+@keyframes face-light {
+  0%,
+  17%,
+  22%,
+  27%,
+  54%,
+  58%,
+  100% {
+    opacity: 0.9;
+  }
+  18%,
+  25%,
+  56% {
+    opacity: 0.22;
+  }
+  19% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lumera-photo::after { animation: none; opacity: 0.55; }
+}
+
+
