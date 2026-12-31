@@ -832,3 +832,18 @@ main > section {
 }
 
 
+
+.lumera-photo {
+  width: min(560px, 46vw) !important;
+  margin: 0 auto -120px !important;
+}
+.lumera-photo img {
+  filter: none !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+}
+@media (max-width: 860px) {
+  .lumera-photo { width: min(320px, 88vw) !important; margin: 0 auto -70px !important; }
+}
+
+
