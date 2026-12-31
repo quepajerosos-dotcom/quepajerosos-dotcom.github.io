@@ -1075,3 +1075,31 @@ main > section {
 }
 
 
+
+.lumera {
+  filter: blur(calc(var(--hero, 0) * 3px)) !important;
+}
+@keyframes focus-in {
+  from { filter: blur(5px); opacity: 0.6; }
+  to { filter: blur(0); opacity: 1; }
+}
+.lumera-btn {
+  -webkit-backdrop-filter: blur(8px) saturate(1.45) !important;
+  backdrop-filter: blur(8px) saturate(1.45) !important;
+}
+.ls-bar,
+.neon-page > header {
+  -webkit-backdrop-filter: blur(14px) saturate(1.4) !important;
+  backdrop-filter: blur(14px) saturate(1.4) !important;
+}
+.neon-page article,
+.neon-card {
+  -webkit-backdrop-filter: blur(12px) saturate(1.35) !important;
+  backdrop-filter: blur(12px) saturate(1.35) !important;
+}
+.neon-page::before,
+.neon-page::after {
+  filter: blur(16px);
+}
+
+
