@@ -1210,3 +1210,16 @@ main > section {
 }
 
 
+
+.lumera-photo {
+  animation: none !important;
+  transform: translate3d(var(--jx, 0px), var(--jy, 0px), 0) !important;
+}
+.lumera-word {
+  transform: translate3d(var(--wx, 0px), var(--wy, 0px), 0) !important;
+}
+.neon-page .grid > * {
+  animation: none !important;
+}
+
+
