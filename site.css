@@ -988,3 +988,42 @@ main > section {
 }
 
 
+
+.neon-page {
+  perspective: 1400px;
+}
+.neon-page .grid > article,
+.neon-page .grid > .neon-card,
+.neon-page article.neon-card {
+  transform: perspective(800px) rotateX(calc(var(--my, 0) * -14deg)) rotateY(calc(var(--mx, 0) * 16deg)) !important;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+.neon-page .grid > article:hover,
+.neon-page article.neon-card:hover,
+.neon-card:hover {
+  transform: perspective(700px) rotateX(calc(7deg + var(--my, 0) * -14deg)) rotateY(calc(var(--mx, 0) * 16deg)) !important;
+}
+.lumera-word {
+  transform: perspective(1000px) rotateX(calc(var(--my, 0) * 8deg)) rotateY(calc(var(--mx, 0) * -12deg)) !important;
+}
+.lumera-photo {
+  transform: perspective(1000px) rotateX(calc(3deg + var(--my, 0) * -8deg)) rotateY(calc(var(--mx, 0) * 10deg)) !important;
+}
+.lumera-btn:hover,
+.neon-btn:hover,
+.ch-btn:hover,
+.ch-btn-orange:hover {
+  transform: perspective(500px) rotateX(calc(12deg + var(--my, 0) * -10deg)) rotateY(calc(var(--mx, 0) * 14deg)) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .neon-page .grid > article,
+  .neon-page article,
+  .lumera-word,
+  .lumera-photo,
+  .lumera-btn,
+  .neon-btn {
+    transform: none !important;
+  }
+}
+
+
