@@ -1371,6 +1371,37 @@ main > section {
 }
 
 
+</style><style>@property --glow {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 16px;
+}
+@keyframes logo-live {
+  0%, 100% { --glow: 14px; }
+  50% { --glow: 32px; }
+}
+.lumera-word img,
+header .logo-knock {
+  --glow: 18px;
+  animation: logo-live 2.8s ease-in-out infinite !important;
+  filter:
+    drop-shadow(0 0 6px #fff)
+    drop-shadow(0 0 var(--glow) #ff632b)
+    drop-shadow(0 0 calc(var(--glow) * 2) #ff4a12) !important;
+}
+@keyframes neon-keys {
+  0%, 100% { text-shadow: 0 0 8px rgba(255, 99, 43, 0.75), 0 0 18px rgba(255, 110, 40, 0.4); }
+  50% { text-shadow: 0 0 14px #ff632b, 0 0 32px rgba(255, 120, 40, 0.75); }
+}
+.neon-page .text-primary,
+.neon-page [class*="text-primary"],
+.lumera-num,
+.ch-eyebrow {
+  color: #ff632b !important;
+  animation: neon-keys 2.8s ease-in-out infinite !important;
+}
+
+
 </style></head><body class="bg-bg text-fg"><div class="da-load" role="dialog" aria-label="Cargando"><img src="./assets/da-mark.png" alt=""><i></i></div><style>
 .da-load{position:fixed;inset:0;z-index:200;display:grid;place-items:center;align-content:center;gap:22px;background:#120704}
 .da-load img{width:min(168px,40vw);height:auto;animation:da-pop 1s cubic-bezier(.22,1,.36,1) both,da-glow 1.4s ease-in-out infinite}
