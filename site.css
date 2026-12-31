@@ -1163,3 +1163,50 @@ main > section {
 }
 
 
+
+.neon-page article,
+.neon-card,
+.lumera-btn,
+.neon-btn,
+.ch-btn,
+.ch-btn-orange {
+  transition:
+    translate 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.8s ease,
+    background 0.6s ease,
+    border-color 0.6s ease !important;
+}
+.neon-page article:hover,
+.neon-card:hover,
+.neon-page .grid > article:hover {
+  transform: none !important;
+  translate: 0 -6px !important;
+}
+@keyframes soft-in {
+  from { opacity: 0; translate: 0 14px; }
+  to { opacity: 1; translate: 0 0; }
+}
+.neon-page .grid > * {
+  animation: soft-in 1s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+@keyframes logo-live {
+  0%, 100% { opacity: 0.9; translate: 0 0; filter: drop-shadow(0 0 10px #ff632b); }
+  50% { opacity: 1; translate: 0 -4px; filter: drop-shadow(0 0 16px #ff7a3a); }
+}
+@keyframes float-soft {
+  50% { translate: 0 -8px; }
+}
+.lumera-photo {
+  animation: float-soft 8s ease-in-out infinite !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .neon-page .grid > *,
+  .lumera-photo,
+  .lumera-word img {
+    animation: none !important;
+    translate: none !important;
+  }
+}
+
+
