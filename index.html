@@ -1850,12 +1850,64 @@ document.addEventListener('click',function(e){
 .inf-card span{position:absolute;right:10px;bottom:10px;left:10px;border-radius:999px;background:rgba(252,251,247,.92);padding:6px 10px;color:#260700;font-size:12px;font-weight:700;text-align:center}
 .inf-pause{position:absolute;top:12px;right:12px;z-index:3;min-height:36px;padding:0 14px;border:1px solid rgba(255,214,186,.55);border-radius:999px;background:rgba(18,8,4,.82);color:#fff6ef;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 </style>
+<style>
+.inf-track{animation:none !important}
+.inf-controls{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+.inf-controls .inf-pause{position:static !important}
+</style>
 <script>
-document.addEventListener('click',function(e){
-  var b=e.target.closest&&e.target.closest('.inf-pause');
-  if(!b) return;
-  var on=b.parentElement.classList.toggle('is-paused');
-  b.setAttribute('aria-pressed', on?'true':'false');
-  b.textContent=on?'Seguir':'Pausa';
-});
+(function(){
+  var wrap=document.querySelector('.inf-wrap');
+  if(!wrap) return;
+  var track=wrap.querySelector('.inf-track');
+  var reel=wrap.querySelector('.inf-reel');
+  var offset=0, paused=false, dragging=false, moved=false, sx=0, so=0, last=performance.now();
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function apply(){ track.style.transform='translate3d('+(-offset)+'px,0,0)'; }
+  function tick(now){
+    var half=track.scrollWidth/2;
+    var dt=Math.min(32, now-last); last=now;
+    if(!reduce && !paused && !dragging && half>0){ offset=(offset+dt*0.045)%half; apply(); }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  reel.addEventListener('pointerdown', function(e){ dragging=true; moved=false; sx=e.clientX; so=offset; });
+  reel.addEventListener('pointermove', function(e){
+    if(!dragging) return;
+    var dx=e.clientX-sx;
+    if(Math.abs(dx)>6) moved=true;
+    var half=track.scrollWidth/2;
+    if(half<=0) return;
+    offset=(so-dx+half)%half;
+    apply();
+  });
+  function up(){ dragging=false; }
+  reel.addEventListener('pointerup', up);
+  reel.addEventListener('pointercancel', up);
+  reel.addEventListener('click', function(e){ if(moved && e.target.closest && e.target.closest('a')) e.preventDefault(); }, true);
+  function jump(dir){
+    var half=track.scrollWidth/2; if(half<=0) return;
+    offset=(offset+dir*252+half)%half; apply();
+  }
+  var controls=document.createElement('div');
+  controls.className='inf-controls';
+  function btn(label, fn){
+    var b=document.createElement('button');
+    b.type='button'; b.className='inf-pause'; b.textContent=label;
+    b.addEventListener('click', fn);
+    return b;
+  }
+  var pause=btn('Pausa', function(){
+    paused=!paused;
+    pause.setAttribute('aria-pressed', paused?'true':'false');
+    pause.textContent=paused?'Seguir':'Pausa';
+  });
+  pause.setAttribute('aria-pressed','false');
+  controls.appendChild(btn('Anterior', function(){ jump(-1); }));
+  controls.appendChild(pause);
+  controls.appendChild(btn('Siguiente', function(){ jump(1); }));
+  var old=wrap.querySelector(':scope > .inf-pause');
+  if(old) old.remove();
+  wrap.appendChild(controls);
+})();
 </script></body></html>
