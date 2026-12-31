@@ -1285,3 +1285,34 @@ main > section {
 }
 
 
+
+@media (prefers-reduced-motion: no-preference) {
+  .neon-page .grid > article,
+  .neon-page article.neon-card,
+  .neon-page .neon-card {
+    transition:
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      translate 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.7s ease,
+      background-position 0.7s ease !important;
+    @starting-style {
+      opacity: 0;
+      translate: 0 18px;
+    }
+  }
+  .neon-page .grid > article:hover,
+  .neon-page article.neon-card:hover,
+  .neon-card:hover {
+    background-image:
+      linear-gradient(105deg, transparent 38%, rgba(255, 220, 190, 0.16) 50%, transparent 62%),
+      linear-gradient(180deg, #2a120c 0%, #140804 70%) !important;
+    background-size: 220% 100%, 100% 100% !important;
+    animation: card-sheen 0.8s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+}
+@keyframes card-sheen {
+  from { background-position: 120% 0, 0 0; }
+  to { background-position: -20% 0, 0 0; }
+}
+
+
