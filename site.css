@@ -1223,3 +1223,23 @@ main > section {
 }
 
 
+
+.neon-page section,
+.neon-page article,
+.neon-card,
+.neon-page .grid,
+.neon-page .grid > *,
+.neon-page img,
+.neon-page [class*="fdfcf9"],
+.neon-page [class*="f6f2e8"] {
+  filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  animation-name: none !important;
+}
+.lumera-word img {
+  animation-name: logo-live !important;
+  filter: drop-shadow(0 0 12px #ff632b);
+}
+
+
