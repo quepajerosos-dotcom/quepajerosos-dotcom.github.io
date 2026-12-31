@@ -748,3 +748,50 @@ main > section {
 }
 
 
+
+@keyframes logo-live {
+  0%,
+  100% {
+    opacity: 1;
+    translate: 0 0;
+    filter:
+      drop-shadow(0 0 4px #fff)
+      drop-shadow(0 0 12px #ff632b)
+      drop-shadow(0 0 28px #ff4a12)
+      drop-shadow(0 0 48px rgba(255, 60, 16, 0.85));
+  }
+  46% {
+    opacity: 1;
+    translate: 0 -8px;
+    filter:
+      drop-shadow(0 0 8px #fff)
+      drop-shadow(0 0 22px #ff7a3a)
+      drop-shadow(0 0 46px #ff4a12)
+      drop-shadow(0 0 80px rgba(255, 70, 16, 0.95));
+  }
+  50% {
+    opacity: 0.25;
+    translate: 0 -8px;
+    filter: drop-shadow(0 0 2px #ff632b);
+  }
+  54% {
+    opacity: 1;
+    translate: 0 -6px;
+    filter:
+      drop-shadow(0 0 10px #fff)
+      drop-shadow(0 0 30px #ff632b)
+      drop-shadow(0 0 64px rgba(255, 50, 10, 0.9));
+  }
+}
+.lumera-word img {
+  animation: logo-live 3.2s ease-in-out infinite !important;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lumera-word img {
+    animation: none !important;
+    filter: drop-shadow(0 0 12px #ff632b) drop-shadow(0 0 28px rgba(255, 70, 20, 0.7));
+  }
+}
+
+
