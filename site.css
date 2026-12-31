@@ -1103,3 +1103,37 @@ main > section {
 }
 
 
+
+.lumera {
+  filter: none !important;
+}
+@keyframes focus-in {
+  from { opacity: 0.5; }
+  to { opacity: 1; }
+}
+@keyframes logo-live {
+  0%,
+  100% { opacity: 1; translate: 0 0; filter: drop-shadow(0 0 12px #ff632b); }
+  46% { opacity: 1; translate: 0 -6px; filter: drop-shadow(0 0 22px #ff7a3a); }
+  50% { opacity: 0.35; translate: 0 -6px; filter: none; }
+  54% { opacity: 1; translate: 0 -4px; filter: drop-shadow(0 0 18px #ff632b); }
+}
+.neon-page article,
+.neon-card {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  animation: none !important;
+}
+.neon-page article:hover,
+.neon-card:hover {
+  animation: edge-spin 6s linear infinite !important;
+}
+.neon-page::after {
+  mix-blend-mode: normal;
+  filter: none !important;
+}
+.mg-grain {
+  animation: none !important;
+}
+
+
