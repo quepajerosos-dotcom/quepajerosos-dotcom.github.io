@@ -637,3 +637,68 @@ main > section {
 }
 
 
+
+/* Portrait sits above the logo, sharp, no light blob on the face. */
+.lumera {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  grid-template-rows: auto auto auto auto !important;
+  align-content: center !important;
+  min-height: 100svh !important;
+  filter: none !important;
+  padding: 8vh 6vw 32px !important;
+}
+.lumera-photo {
+  grid-column: 1 / -1 !important;
+  grid-row: 1 !important;
+  position: relative !important;
+  z-index: 3 !important;
+  width: min(460px, 38vw) !important;
+  justify-self: center !important;
+  margin: 0 0 -28px !important;
+  transform: none !important;
+  translate: none !important;
+  filter: none !important;
+}
+.lumera-photo img {
+  filter: none !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+  mix-blend-mode: normal !important;
+  opacity: 1 !important;
+}
+.lumera-photo::before,
+.lumera-photo::after {
+  display: none !important;
+}
+.lumera-word {
+  grid-column: 1 / -1 !important;
+  grid-row: 2 !important;
+  position: relative !important;
+  z-index: 1 !important;
+  top: auto !important;
+  left: auto !important;
+  width: min(920px, 84vw) !important;
+  margin: 0 auto 8px !important;
+  translate: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+.lumera-left { grid-column: 1 !important; grid-row: 3 !important; }
+.lumera-right { grid-column: 2 !important; grid-row: 3 !important; }
+.lumera-bottom { grid-column: 1 !important; grid-row: 4 !important; }
+.lumera-btn { grid-column: 2 !important; grid-row: 4 !important; }
+@media (max-width: 860px) {
+  .lumera { display: flex !important; flex-direction: column !important; align-items: center !important; }
+  .lumera-photo { width: min(280px, 72vw) !important; margin: 0 0 -18px !important; }
+  .lumera-word { width: 92vw !important; }
+  .lumera-left, .lumera-right, .lumera-bottom, .lumera-btn {
+    position: relative !important;
+    width: auto !important;
+    margin: 10px 0 0 !important;
+    text-align: left !important;
+  }
+}
+
+
